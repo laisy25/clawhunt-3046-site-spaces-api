@@ -93,6 +93,33 @@ def test_detail_only_space_of_its_type_has_no_recommendation(client):
     assert body["recommendations"] == []
 
 
+def test_detail_first_of_type_fills_recommendations_from_following_side(client):
+    """排序首位没有前一个，两个推荐都从后面取。"""
+
+    body = client.get(DETAIL_URL.format(slug="meeting-amber")).json()
+    assert [item["slug"] for item in body["recommendations"]] == ["meeting-blue", "meeting-coral"]
+
+
+def test_detail_last_of_type_fills_recommendations_from_previous_side(client, dataset):
+    """排序末位没有后一个，两个推荐都从前面取，且不会推荐自己。"""
+
+    rooms = [
+        item
+        for item in dataset
+        if item.status == "published"
+        and not item.deleted
+        and item.days_published_ago >= 0
+        and item.space_type == "meeting_room"
+    ]
+    ordered = sorted(rooms, key=lambda item: (item.sort_order, item.slug))
+    last = ordered[-1]
+    expected = [item.slug for item in ordered[-3:-1][::-1]]
+
+    body = client.get(DETAIL_URL.format(slug=last.slug)).json()
+    assert [item["slug"] for item in body["recommendations"]] == expected
+    assert last.slug not in [item["slug"] for item in body["recommendations"]]
+
+
 def test_detail_unknown_facility_code_falls_back_to_code(client):
     body = client.get(DETAIL_URL.format(slug="mixed-facility-space")).json()
     by_code = {item["code"]: item for item in body["facilities"]}

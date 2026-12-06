@@ -60,6 +60,32 @@ def main() -> int:
     write("tests.txt", f"$ python -m pytest\n# at {stamp}\n# exit code {code}\n\n{output}")
     print("tests.txt exit:", code)
 
+    # 1b) 关键结论摘要：pytest 末行 + OpenAPI/字典重导出后的漂移检查
+    passed_lines = [line.strip() for line in output.splitlines() if " passed" in line]
+    pytest_line = passed_lines[-1] if passed_lines else "(未捕获 passed 行)"
+    export_code, export_out = run([sys.executable, "scripts/export_openapi.py"])
+    dict_code, dict_out = run([sys.executable, "scripts/export_facility_dict.py"])
+    drift_code, drift_out = run(
+        ["git", "diff", "--exit-code", "--", "docs/openapi.json", "docs/openapi.md", "docs/facility-dictionary.md"]
+    )
+    _, commit = run(["git", "rev-parse", "HEAD"])
+    write(
+        "verify.txt",
+        "\n".join(
+            [
+                f"# at {stamp}",
+                f"commit: {commit.strip() or '(not a git repo)'}",
+                f"pytest: {pytest_line}",
+                f"openapi export: exit {export_code} | {export_out.strip().splitlines()[-1] if export_out.strip() else ''}",
+                f"dictionary export: exit {dict_code} | {dict_out.strip().splitlines()[-1] if dict_out.strip() else ''}",
+                f"docs drift (git diff --exit-code): exit {drift_code}",
+                drift_out.strip() or "(diff 为空：导出的文档与仓库内提交一致)",
+                "",
+            ]
+        ),
+    )
+    print("verify.txt drift exit:", drift_code)
+
     # 2) PostgreSQL 版本与扩展
     engine = create_engine(url, future=True)
     with engine.connect() as connection:

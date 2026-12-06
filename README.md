@@ -2,7 +2,7 @@
 
 官网与小程序共用的两个只读接口：空间列表（类型筛选、容量筛选、分页）与空间详情（图集、设施中文名、
 同类型相邻推荐）。代码在 FastAPI + SQLAlchemy 2 + Alembic 上实现，数据跑真实 PostgreSQL 16；
-`pytest` 55 条用例全绿，仓库内 `docs/openapi.json` / `docs/openapi.md` 由应用生成并由测试守住不过期。
+`pytest` 58 条用例全绿，仓库内 `docs/openapi.json` / `docs/openapi.md` 由应用生成并由测试守住不过期。
 
 所有数据均为虚构样本（空间名、`cdn.example.test` 图片地址、描述文本），不含客户名称、真实企业或个人
 信息；本单只读公开数据，不需要任何生产凭据。
@@ -14,14 +14,14 @@
 | 列表接口 | [app/api.py](app/api.py) `GET /api/site/spaces` |
 | 详情接口 | [app/api.py](app/api.py) `GET /api/site/spaces/{slug}` |
 | 查询 / 装配分层 | [app/repository.py](app/repository.py)、[app/services.py](app/services.py) |
-| 设施中文名字典 | [app/facility_dict.py](app/facility_dict.py) + 数据迁移 [alembic/versions/0002_facility_dict.py](alembic/versions/0002_facility_dict.py) |
+| 设施中文名字典 | [app/facility_dict.py](app/facility_dict.py) + 数据迁移 [alembic/versions/0002_facility_dict.py](alembic/versions/0002_facility_dict.py) + 29 码对照表 [docs/facility-dictionary.md](docs/facility-dictionary.md) |
 | 表结构迁移 | [alembic/versions/0001_initial.py](alembic/versions/0001_initial.py) |
-| pytest（55 条） | [tests/](tests/) |
+| pytest（58 条） | [tests/](tests/) |
 | 测试结果 | [evidence/tests.txt](evidence/tests.txt) |
 | OpenAPI（机器可读） | [docs/openapi.json](docs/openapi.json)（`python scripts/export_openapi.py` 生成） |
 | OpenAPI（评审可读） | [docs/openapi.md](docs/openapi.md) |
 | 契约与错误码 | [docs/contract.md](docs/contract.md) |
-| 端到端冒烟证据 | [evidence/smoke.json](evidence/smoke.json)、[evidence/http-transcript.txt](evidence/http-transcript.txt) |
+| 端到端冒烟证据 | [evidence/smoke.json](evidence/smoke.json)、[evidence/http-transcript.txt](evidence/http-transcript.txt)、[evidence/verify.txt](evidence/verify.txt) |
 | CI（GitHub Actions + postgres:16） | [.github/workflows/tests.yml](.github/workflows/tests.yml) |
 
 ## 快速开始
@@ -50,8 +50,9 @@ python -m pytest
 # 6. 端到端冒烟（对已启动的服务）
 BASE_URL=http://127.0.0.1:8046 python scripts/smoke.py
 
-# 7. 重新生成 OpenAPI
+# 7. 重新生成 OpenAPI 与设施对照表
 python scripts/export_openapi.py
+python scripts/export_facility_dict.py
 ```
 
 ## 接口
@@ -82,7 +83,7 @@ python scripts/export_openapi.py
 
 | 验收原文 | 实现要点 | 用例 / 证据 |
 | --- | --- | --- |
-| 1. space_type=meeting_room 且 capacity=10 时，只返回 capacity_max 不小于 10 的会议室（测试） | `public_conditions` + `Space.space_type.in_()` + `Space.capacity_max >= capacity` | `tests/test_list_spaces.py::test_list_meeting_room_capacity_ten_only_returns_rooms_that_fit`（11 条，逐个断言类型与容量，且 8 人样本被排除）、`evidence/smoke.json` 的 `AC1` |
+| 1. space_type=meeting_room 且 capacity=10 时，只返回 capacity_max 不小于 10 的会议室（测试） | `public_conditions` + `Space.space_type.in_()` + `Space.capacity_max >= capacity` | `tests/test_list_spaces.py::test_list_meeting_room_capacity_ten_only_returns_rooms_that_fit`（11 条，逐个断言类型与容量，且 8 人样本被排除；11 条完整清单见投标方案）、`evidence/smoke.json` 的 `AC1` |
 | 2. page_size=100 时实际返回不超过 50 条（测试） | `max(1, min(page_size, 50))`，回显实际 `page_size` | `tests/test_pagination.py::test_page_size_hundred_is_clamped_to_fifty`、`tests/test_list_spaces.py::test_list_page_size_zero_is_clamped_to_one`、`evidence/smoke.json` 的 `AC2` |
 | 3. 不存在的 slug 与未发布空间的 slug 均返回 404（测试） | 详情统一走同一组公开条件，查不到即 404 | `tests/test_detail.py::test_detail_unknown_slug_returns_404`、`test_detail_unpublished_draft_space_returns_404`，另有归档/定时/软删/他租户 4 条同类用例、`evidence/smoke.json` 的 `AC3` |
 
@@ -105,10 +106,10 @@ python scripts/export_openapi.py
 ```
 app/            config（环境变量）/ db / models / enums / schemas / repository / services / api / main
 alembic/        0001 建表 -> 0002 设施字典数据
-scripts/        seed.py（虚构数据）、export_openapi.py、smoke.py
-tests/          conftest（真 PG + Alembic）+ 6 个测试文件，55 条用例
-docs/           openapi.json（生成）、openapi.md（生成）、contract.md
-evidence/       tests.txt、smoke.json、http-transcript.txt、pg-version.txt、alembic.txt、seed-summary.json
+scripts/        seed.py（虚构数据）、export_openapi.py、export_facility_dict.py、smoke.py、build_evidence.py
+tests/          conftest（真 PG + Alembic）+ 6 个测试文件，58 条用例
+docs/           openapi.json / openapi.md（生成）、facility-dictionary.md（生成）、contract.md
+evidence/       tests.txt、verify.txt、smoke.json、http-transcript.txt、pg-version.txt、alembic.txt、seed-summary.json
 .github/        workflows/tests.yml（postgres:16 service + pytest + OpenAPI 漂移检查）
 ```
 

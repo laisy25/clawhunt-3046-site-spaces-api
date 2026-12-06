@@ -1,0 +1,7 @@
+# at 2026-12-06T03:33:08.704381+00:00
+commit: 72634767d253312653228b5dc9983a7f39b3b0ce
+pytest: ======================== 58 passed, 1 warning in 8.13s ========================
+openapi export: exit 0 | {"json": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-3046\\docs\\openapi.json", "markdown": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-3046\\docs\\openapi.md", "paths": ["/api/site/spaces", "/api/site/spaces/{slug}", "/healthz"]}
+dictionary export: exit 0 | written: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3046\docs\facility-dictionary.md (29 entries)
+docs drift (git diff --exit-code): exit 0
+(diff 为空：导出的文档与仓库内提交一致)
