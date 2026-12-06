@@ -1,0 +1,10 @@
+$ python -m alembic current
+0002_facility_dict (head)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+$ python -m alembic history
+0001_initial -> 0002_facility_dict (head), 设施字典数据迁移：把 app/facility_dict.py 的 29 个设施码写进 facility_dict。
+<base> -> 0001_initial, 初始表结构：space / space_image / space_facility / facility_dict
+
+# exit codes: current=0 history=0

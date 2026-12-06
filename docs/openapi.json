@@ -1,0 +1,597 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "会员空间平台 · 官网公开空间接口",
+    "description": "会员空间平台官网公开接口：空间列表与详情。只读、无鉴权，数据来自客户私有部署的 PostgreSQL 16；所有示例数据均为虚构。",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/site/spaces": {
+      "get": {
+        "tags": [
+          "site-spaces"
+        ],
+        "summary": "空间列表（公开）",
+        "description": "只返回已发布且未删除的空间。space_type 可多选（重复参数或逗号分隔）；capacity 表示「至少要容纳多少人」，按空间上限 capacity_max >= capacity 过滤；page 从 1 开始；page_size 默认 12，超过 50 按 50 处理。",
+        "operationId": "list_spaces_api_site_spaces_get",
+        "parameters": [
+          {
+            "name": "space_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "空间类型，可重复传或逗号分隔：meeting_room / event_hall / training_room / private_office / lounge / studio",
+              "title": "Space Type"
+            },
+            "description": "空间类型，可重复传或逗号分隔：meeting_room / event_hall / training_room / private_office / lounge / studio"
+          },
+          {
+            "name": "capacity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "至少要容纳的人数",
+              "title": "Capacity"
+            },
+            "description": "至少要容纳的人数"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "页码，从 1 开始",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "页码，从 1 开始"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "每页条数，默认 12，最大 50（超出按 50 处理）",
+              "title": "Page Size"
+            },
+            "description": "每页条数，默认 12，最大 50（超出按 50 处理）"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "分页后的空间列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpacePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数不合法（未知 space_type、容量或页码越界）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/site/spaces/{slug}": {
+      "get": {
+        "tags": [
+          "site-spaces"
+        ],
+        "summary": "空间详情（公开）",
+        "description": "返回详情、按 sort_order 排序的图集、带中文名的设施列表，以及同类型的前后各一个相邻空间。slug 不存在、未发布、已归档、已软删除或不属于当前站点，一律 404。",
+        "operationId": "get_space_api_site_spaces__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "description": "空间 slug",
+              "title": "Slug"
+            },
+            "description": "空间 slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "空间详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "slug 不存在或空间不可公开",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "探活（含数据库连通性）",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Cover": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "封面图 URL"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Width",
+            "description": "原始宽度（px）"
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Height",
+            "description": "原始高度（px）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "Cover",
+        "description": "列表封面。宽高由后台录入，前端据此占位，避免图片加载时页面跳动。"
+      },
+      "ErrorBody": {
+        "properties": {
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorBody",
+        "description": "错误体统一为 {detail: {code, ...}}，便于前端按 code 做兜底文案。"
+      },
+      "FacilityItem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name_zh": {
+            "type": "string",
+            "title": "Name Zh",
+            "description": "设施中文名，来自后端设施字典"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "general"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name_zh"
+        ],
+        "title": "FacilityItem"
+      },
+      "GalleryItem": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "width",
+          "height",
+          "sort_order"
+        ],
+        "title": "GalleryItem"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Recommendation": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "space_type": {
+            "type": "string",
+            "title": "Space Type"
+          },
+          "capacity_max": {
+            "type": "integer",
+            "title": "Capacity Max"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "cover": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Cover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "space_type",
+          "capacity_max",
+          "summary"
+        ],
+        "title": "Recommendation",
+        "description": "同类型的相邻空间，按 sort_order 取前后各一个（不足时向另一侧补齐）。"
+      },
+      "SpaceDetail": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "space_type": {
+            "type": "string",
+            "title": "Space Type"
+          },
+          "space_type_label": {
+            "type": "string",
+            "title": "Space Type Label"
+          },
+          "capacity_min": {
+            "type": "integer",
+            "title": "Capacity Min"
+          },
+          "capacity_max": {
+            "type": "integer",
+            "title": "Capacity Max"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "cover": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Cover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gallery": {
+            "items": {
+              "$ref": "#/components/schemas/GalleryItem"
+            },
+            "type": "array",
+            "title": "Gallery"
+          },
+          "facilities": {
+            "items": {
+              "$ref": "#/components/schemas/FacilityItem"
+            },
+            "type": "array",
+            "title": "Facilities"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "space_type",
+          "space_type_label",
+          "capacity_min",
+          "capacity_max",
+          "summary",
+          "detail"
+        ],
+        "title": "SpaceDetail"
+      },
+      "SpaceListItem": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "space_type": {
+            "type": "string",
+            "title": "Space Type"
+          },
+          "capacity_min": {
+            "type": "integer",
+            "title": "Capacity Min"
+          },
+          "capacity_max": {
+            "type": "integer",
+            "title": "Capacity Max"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "cover": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Cover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facility_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Facility Codes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "space_type",
+          "capacity_min",
+          "capacity_max",
+          "summary"
+        ],
+        "title": "SpaceListItem"
+      },
+      "SpacePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SpaceListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "total_pages": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Pages"
+          },
+          "has_next": {
+            "type": "boolean",
+            "title": "Has Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "total_pages",
+          "has_next"
+        ],
+        "title": "SpacePage"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "site-spaces",
+      "description": "官网 / 小程序共用的空间目录接口"
+    },
+    {
+      "name": "ops",
+      "description": "探活"
+    }
+  ]
+}

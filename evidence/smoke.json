@@ -1,0 +1,203 @@
+{
+  "base_url": "http://127.0.0.1:8046",
+  "at": "2026-12-06T03:22:13.112082+00:00",
+  "checks": [
+    {
+      "check": "healthz",
+      "ok": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "check": "AC1 meeting_room + capacity=10",
+      "ok": true,
+      "detail": "status=200 total=11 types_ok=True capacity_ok=True excluded_hits=[]"
+    },
+    {
+      "check": "AC2 page_size=100 clamps to 50",
+      "ok": true,
+      "detail": "page_size=50 returned=50 total=67"
+    },
+    {
+      "check": "AC3 unknown and draft slug return 404",
+      "ok": true,
+      "detail": "unknown=404 {\"detail\":{\"code\":\"SPACE_NOT_FOUND\",\"message\":\"空间不存在或未发布\",\"slug\":\"does-not-exist\"}} | draft=404 {\"detail\":{\"code\":\"SPACE_NOT_FOUND\",\"message\":\"空间不存在或未发布\",\"slug\":\"draft-space\"}}"
+    },
+    {
+      "check": "detail gallery sorted by sort_order",
+      "ok": true,
+      "detail": "sort_orders=[10, 20, 30, 40]"
+    },
+    {
+      "check": "detail facilities have Chinese names from dictionary",
+      "ok": true,
+      "detail": "facilities=[('wifi', '无线网络'), ('projector', '投影仪'), ('video_conf', '视频会议'), ('whiteboard', '白板'), ('coffee', '咖啡机'), ('air_con', '中央空调')]"
+    },
+    {
+      "check": "detail recommends 2 adjacent same-type spaces",
+      "ok": true,
+      "detail": "recommendations=['meeting-amber', 'meeting-coral']"
+    }
+  ],
+  "failures": [],
+  "payloads": {
+    "ac1": {
+      "total": 11,
+      "slugs": [
+        "meeting-blue",
+        "meeting-coral",
+        "meeting-dune",
+        "mixed-facility-space",
+        "gen-005",
+        "gen-010",
+        "gen-025",
+        "gen-030",
+        "gen-035",
+        "gen-045",
+        "gen-050"
+      ],
+      "capacities": [
+        [
+          6,
+          12
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          17
+        ]
+      ]
+    },
+    "ac2": {
+      "page_size": 50,
+      "returned": 50,
+      "total": 67,
+      "total_pages": 2
+    },
+    "ac3": {
+      "unknown": {
+        "status": 404,
+        "body": {
+          "detail": {
+            "code": "SPACE_NOT_FOUND",
+            "message": "空间不存在或未发布",
+            "slug": "does-not-exist"
+          }
+        }
+      },
+      "draft": {
+        "status": 404,
+        "body": {
+          "detail": {
+            "code": "SPACE_NOT_FOUND",
+            "message": "空间不存在或未发布",
+            "slug": "draft-space"
+          }
+        }
+      }
+    },
+    "detail": {
+      "slug": "meeting-blue",
+      "space_type_label": "会议室",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "gallery": [
+        {
+          "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+          "width": 1600,
+          "height": 900,
+          "sort_order": 10,
+          "alt": "meeting-blue 图 2"
+        },
+        {
+          "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-4.jpg",
+          "width": 1600,
+          "height": 1200,
+          "sort_order": 20,
+          "alt": "meeting-blue 图 4"
+        },
+        {
+          "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-1.jpg",
+          "width": 1200,
+          "height": 800,
+          "sort_order": 30,
+          "alt": "meeting-blue 图 1"
+        },
+        {
+          "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-3.jpg",
+          "width": 1000,
+          "height": 1000,
+          "sort_order": 40,
+          "alt": "meeting-blue 图 3"
+        }
+      ],
+      "facilities": [
+        [
+          "wifi",
+          "无线网络"
+        ],
+        [
+          "projector",
+          "投影仪"
+        ],
+        [
+          "video_conf",
+          "视频会议"
+        ],
+        [
+          "whiteboard",
+          "白板"
+        ],
+        [
+          "coffee",
+          "咖啡机"
+        ],
+        [
+          "air_con",
+          "中央空调"
+        ]
+      ],
+      "recommendations": [
+        "meeting-amber",
+        "meeting-coral"
+      ]
+    }
+  }
+}

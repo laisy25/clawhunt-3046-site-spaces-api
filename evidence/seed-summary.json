@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-06T03:23:02.119339+00:00",
+  "database_url_host": "127.0.0.1:55436/clawhunt3046",
+  "spaces_total": 73,
+  "spaces_public": 67,
+  "spaces_public_by_type": {
+    "event_hall": 13,
+    "lounge": 13,
+    "meeting_room": 16,
+    "private_office": 1,
+    "studio": 12,
+    "training_room": 12
+  },
+  "images": 73,
+  "facility_links": 145,
+  "facility_dictionary_entries": 29,
+  "meeting_room_capacity_ge_10": 11
+}

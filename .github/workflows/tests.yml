@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: clawhunt3046_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/clawhunt3046_test
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/clawhunt3046_test
+      SITE_DEFAULT_ORG_ID: 11111111-1111-1111-1111-111111111111
+      SITE_DEFAULT_SITE_ID: aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-test.txt
+      - name: Upgrade schema with Alembic
+        run: alembic upgrade head
+      - name: Run pytest against PostgreSQL 16
+        run: python -m pytest
+      - name: Regenerate OpenAPI snapshot and fail on drift
+        run: |
+          python scripts/export_openapi.py
+          git diff --exit-code docs/openapi.json docs/openapi.md
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-evidence
+          path: docs/openapi.json

@@ -1,0 +1,1209 @@
+# HTTP transcript  2026-12-06T03:22:13.716788+00:00  base=http://127.0.0.1:8046
+
+## AC1 列表筛选
+> GET /api/site/spaces?space_type=meeting_room&capacity=10&page_size=50
+< HTTP 200  content-type: application/json
+{
+  "items": [
+    {
+      "slug": "meeting-blue",
+      "name": "蓝湾会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 6,
+      "capacity_max": 12,
+      "summary": "12 人会议室，视频会议与投屏齐全。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "projector",
+        "video_conf",
+        "whiteboard",
+        "air_con",
+        "coffee"
+      ]
+    },
+    {
+      "slug": "meeting-coral",
+      "name": "珊瑚会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 10,
+      "capacity_max": 20,
+      "summary": "20 人中型会议室，带 LED 大屏。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-coral/meeting-coral-1.jpg",
+        "width": 1920,
+        "height": 1080
+      },
+      "facility_codes": [
+        "wifi",
+        "led_screen",
+        "sound_system",
+        "movable_tables"
+      ]
+    },
+    {
+      "slug": "meeting-dune",
+      "name": "沙丘会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 12,
+      "capacity_max": 30,
+      "summary": "30 人培训式会议室，暂未配图。",
+      "cover": null,
+      "facility_codes": [
+        "wifi",
+        "projector"
+      ]
+    },
+    {
+      "slug": "mixed-facility-space",
+      "name": "混装设施空间",
+      "space_type": "meeting_room",
+      "capacity_min": 5,
+      "capacity_max": 15,
+      "summary": "含字典里没有的设施码，用于验证兜底。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/mixed-facility-space/mixed-facility-space-1.jpg",
+        "width": 1200,
+        "height": 800
+      },
+      "facility_codes": [
+        "sky_deck",
+        "wifi"
+      ]
+    },
+    {
+      "slug": "gen-005",
+      "name": "批量空间 005",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 11,
+      "summary": "批量样本 005，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-005/gen-005-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "parking",
+        "lounge_area"
+      ]
+    },
+    {
+      "slug": "gen-010",
+      "name": "批量空间 010",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 16,
+      "summary": "批量样本 010，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-010/gen-010-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "air_con",
+        "podium"
+      ]
+    },
+    {
+      "slug": "gen-025",
+      "name": "批量空间 025",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 18,
+      "summary": "批量样本 025，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-025/gen-025-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "podium",
+        "elevator"
+      ]
+    },
+    {
+      "slug": "gen-030",
+      "name": "批量空间 030",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 10,
+      "summary": "批量样本 030，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-030/gen-030-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "catering",
+        "microphone"
+      ]
+    },
+    {
+      "slug": "gen-035",
+      "name": "批量空间 035",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 15,
+      "summary": "批量样本 035，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "printer"
+      ]
+    },
+    {
+      "slug": "gen-045",
+      "name": "批量空间 045",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 12,
+      "summary": "批量样本 045，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-045/gen-045-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "projector",
+        "air_con"
+      ]
+    },
+    {
+      "slug": "gen-050",
+      "name": "批量空间 050",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 17,
+      "summary": "批量样本 050，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-050/gen-050-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "coffee",
+        "flipchart"
+      ]
+    }
+  ],
+  "page": 1,
+  "page_size": 50,
+  "total": 11,
+  "total_pages": 1,
+  "has_next": false
+}
+
+## AC2 page_size 上限
+> GET /api/site/spaces?page_size=100
+< HTTP 200  content-type: application/json
+{
+  "items": [
+    {
+      "slug": "meeting-amber",
+      "name": "晨光会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 4,
+      "capacity_max": 8,
+      "summary": "8 人小会议室，适合项目周会与一对一沟通。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-amber/meeting-amber-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "whiteboard",
+        "air_con"
+      ]
+    },
+    {
+      "slug": "meeting-blue",
+      "name": "蓝湾会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 6,
+      "capacity_max": 12,
+      "summary": "12 人会议室，视频会议与投屏齐全。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "projector",
+        "video_conf",
+        "whiteboard",
+        "air_con",
+        "coffee"
+      ]
+    },
+    {
+      "slug": "meeting-coral",
+      "name": "珊瑚会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 10,
+      "capacity_max": 20,
+      "summary": "20 人中型会议室，带 LED 大屏。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-coral/meeting-coral-1.jpg",
+        "width": 1920,
+        "height": 1080
+      },
+      "facility_codes": [
+        "wifi",
+        "led_screen",
+        "sound_system",
+        "movable_tables"
+      ]
+    },
+    {
+      "slug": "meeting-dune",
+      "name": "沙丘会议室",
+      "space_type": "meeting_room",
+      "capacity_min": 12,
+      "capacity_max": 30,
+      "summary": "30 人培训式会议室，暂未配图。",
+      "cover": null,
+      "facility_codes": [
+        "wifi",
+        "projector"
+      ]
+    },
+    {
+      "slug": "hall-ember",
+      "name": "余烬多功能厅",
+      "space_type": "event_hall",
+      "capacity_min": 40,
+      "capacity_max": 80,
+      "summary": "80 人路演厅，舞台与灯光齐全。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/hall-ember/hall-ember-1.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      "facility_codes": [
+        "wifi",
+        "stage",
+        "lighting",
+        "sound_system",
+        "microphone",
+        "reception"
+      ]
+    },
+    {
+      "slug": "lounge-frost",
+      "name": "霜降洽谈区",
+      "space_type": "lounge",
+      "capacity_min": 2,
+      "capacity_max": 6,
+      "summary": "安静洽谈区，适合 2–6 人小聊。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/lounge-frost/lounge-frost-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "coffee",
+        "lounge_area"
+      ]
+    },
+    {
+      "slug": "studio-glade",
+      "name": "林间录制间",
+      "space_type": "studio",
+      "capacity_min": 1,
+      "capacity_max": 4,
+      "summary": "播客与短视频录制间。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/studio-glade/studio-glade-1.jpg",
+        "width": 1080,
+        "height": 1080
+      },
+      "facility_codes": [
+        "wifi",
+        "microphone",
+        "lighting"
+      ]
+    },
+    {
+      "slug": "mixed-facility-space",
+      "name": "混装设施空间",
+      "space_type": "meeting_room",
+      "capacity_min": 5,
+      "capacity_max": 15,
+      "summary": "含字典里没有的设施码，用于验证兜底。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/mixed-facility-space/mixed-facility-space-1.jpg",
+        "width": 1200,
+        "height": 800
+      },
+      "facility_codes": [
+        "sky_deck",
+        "wifi"
+      ]
+    },
+    {
+      "slug": "office-isle",
+      "name": "孤岛独立办公室",
+      "space_type": "private_office",
+      "capacity_min": 1,
+      "capacity_max": 6,
+      "summary": "该类型下唯一已发布空间。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/office-isle/office-isle-1.jpg",
+        "width": 1200,
+        "height": 800
+      },
+      "facility_codes": [
+        "wifi",
+        "phone_booth"
+      ]
+    },
+    {
+      "slug": "gen-001",
+      "name": "批量空间 001",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 7,
+      "summary": "批量样本 001，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-001/gen-001-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "catering",
+        "microphone"
+      ]
+    },
+    {
+      "slug": "gen-002",
+      "name": "批量空间 002",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 8,
+      "summary": "批量样本 002，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-002/gen-002-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "elevator",
+        "projector"
+      ]
+    },
+    {
+      "slug": "gen-003",
+      "name": "批量空间 003",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 9,
+      "summary": "批量样本 003，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-003/gen-003-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "led_screen",
+        "whiteboard"
+      ]
+    },
+    {
+      "slug": "gen-004",
+      "name": "批量空间 004",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 10,
+      "summary": "批量样本 004，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-004/gen-004-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "microphone",
+        "cloakroom"
+      ]
+    },
+    {
+      "slug": "gen-005",
+      "name": "批量空间 005",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 11,
+      "summary": "批量样本 005，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-005/gen-005-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "parking",
+        "lounge_area"
+      ]
+    },
+    {
+      "slug": "gen-006",
+      "name": "批量空间 006",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 12,
+      "summary": "批量样本 006，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-006/gen-006-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "printer"
+      ]
+    },
+    {
+      "slug": "gen-007",
+      "name": "批量空间 007",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 13,
+      "summary": "批量样本 007，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "security",
+        "video_conf"
+      ]
+    },
+    {
+      "slug": "gen-008",
+      "name": "批量空间 008",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 14,
+      "summary": "批量样本 008，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-008/gen-008-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "storage",
+        "catering"
+      ]
+    },
+    {
+      "slug": "gen-009",
+      "name": "批量空间 009",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 15,
+      "summary": "批量样本 009，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-009/gen-009-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "lighting"
+      ]
+    },
+    {
+      "slug": "gen-010",
+      "name": "批量空间 010",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 16,
+      "summary": "批量样本 010，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-010/gen-010-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "air_con",
+        "podium"
+      ]
+    },
+    {
+      "slug": "gen-011",
+      "name": "批量空间 011",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 17,
+      "summary": "批量样本 011，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-011/gen-011-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "cloakroom",
+        "storage"
+      ]
+    },
+    {
+      "slug": "gen-012",
+      "name": "批量空间 012",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 18,
+      "summary": "批量样本 012，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-012/gen-012-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "flipchart",
+        "breakout_room"
+      ]
+    },
+    {
+      "slug": "gen-013",
+      "name": "批量空间 013",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 8,
+      "summary": "批量样本 013，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-013/gen-013-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "lighting",
+        "led_screen"
+      ]
+    },
+    {
+      "slug": "gen-014",
+      "name": "批量空间 014",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 10,
+      "summary": "批量样本 014，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "movable_tables",
+        "phone_booth"
+      ]
+    },
+    {
+      "slug": "gen-015",
+      "name": "批量空间 015",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 8,
+      "summary": "批量样本 015，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-015/gen-015-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "phone_booth",
+        "stage"
+      ]
+    },
+    {
+      "slug": "gen-016",
+      "name": "批量空间 016",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 9,
+      "summary": "批量样本 016，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-016/gen-016-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "projector",
+        "air_con"
+      ]
+    },
+    {
+      "slug": "gen-017",
+      "name": "批量空间 017",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 10,
+      "summary": "批量样本 017，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-017/gen-017-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "sound_system",
+        "kitchen"
+      ]
+    },
+    {
+      "slug": "gen-018",
+      "name": "批量空间 018",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 11,
+      "summary": "批量样本 018，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-018/gen-018-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "video_conf",
+        "parking"
+      ]
+    },
+    {
+      "slug": "gen-019",
+      "name": "批量空间 019",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 12,
+      "summary": "批量样本 019，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-019/gen-019-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wired_net",
+        "sound_system"
+      ]
+    },
+    {
+      "slug": "gen-020",
+      "name": "批量空间 020",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 8,
+      "summary": "批量样本 020，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-020/gen-020-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "breakout_room",
+        "accessible"
+      ]
+    },
+    {
+      "slug": "gen-021",
+      "name": "批量空间 021",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 14,
+      "summary": "批量样本 021，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "coffee",
+        "flipchart"
+      ]
+    },
+    {
+      "slug": "gen-022",
+      "name": "批量空间 022",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 15,
+      "summary": "批量样本 022，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-022/gen-022-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "kitchen",
+        "natural_light"
+      ]
+    },
+    {
+      "slug": "gen-023",
+      "name": "批量空间 023",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 16,
+      "summary": "批量样本 023，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-023/gen-023-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "lounge_area",
+        "security"
+      ]
+    },
+    {
+      "slug": "gen-024",
+      "name": "批量空间 024",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 17,
+      "summary": "批量样本 024，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-024/gen-024-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "natural_light",
+        "wired_net"
+      ]
+    },
+    {
+      "slug": "gen-025",
+      "name": "批量空间 025",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 18,
+      "summary": "批量样本 025，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-025/gen-025-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "podium",
+        "elevator"
+      ]
+    },
+    {
+      "slug": "gen-026",
+      "name": "批量空间 026",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 6,
+      "summary": "批量样本 026，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-026/gen-026-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "reception",
+        "movable_tables"
+      ]
+    },
+    {
+      "slug": "gen-027",
+      "name": "批量空间 027",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 7,
+      "summary": "批量样本 027，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-027/gen-027-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "stage",
+        "reception"
+      ]
+    },
+    {
+      "slug": "gen-028",
+      "name": "批量空间 028",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 8,
+      "summary": "批量样本 028，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "whiteboard",
+        "wifi"
+      ]
+    },
+    {
+      "slug": "gen-029",
+      "name": "批量空间 029",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 10,
+      "summary": "批量样本 029，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-029/gen-029-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "accessible",
+        "coffee"
+      ]
+    },
+    {
+      "slug": "gen-030",
+      "name": "批量空间 030",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 10,
+      "summary": "批量样本 030，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-030/gen-030-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "catering",
+        "microphone"
+      ]
+    },
+    {
+      "slug": "gen-031",
+      "name": "批量空间 031",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 11,
+      "summary": "批量样本 031，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-031/gen-031-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "elevator",
+        "projector"
+      ]
+    },
+    {
+      "slug": "gen-032",
+      "name": "批量空间 032",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 12,
+      "summary": "批量样本 032，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-032/gen-032-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "led_screen",
+        "whiteboard"
+      ]
+    },
+    {
+      "slug": "gen-033",
+      "name": "批量空间 033",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 13,
+      "summary": "批量样本 033，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-033/gen-033-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "microphone",
+        "cloakroom"
+      ]
+    },
+    {
+      "slug": "gen-034",
+      "name": "批量空间 034",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 14,
+      "summary": "批量样本 034，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-034/gen-034-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "parking",
+        "lounge_area"
+      ]
+    },
+    {
+      "slug": "gen-035",
+      "name": "批量空间 035",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 15,
+      "summary": "批量样本 035，用于分页与筛选回归。",
+      "cover": null,
+      "facility_codes": [
+        "printer"
+      ]
+    },
+    {
+      "slug": "gen-036",
+      "name": "批量空间 036",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 16,
+      "summary": "批量样本 036，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-036/gen-036-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "security",
+        "video_conf"
+      ]
+    },
+    {
+      "slug": "gen-037",
+      "name": "批量空间 037",
+      "space_type": "training_room",
+      "capacity_min": 4,
+      "capacity_max": 17,
+      "summary": "批量样本 037，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-037/gen-037-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "storage",
+        "catering"
+      ]
+    },
+    {
+      "slug": "gen-038",
+      "name": "批量空间 038",
+      "space_type": "lounge",
+      "capacity_min": 6,
+      "capacity_max": 18,
+      "summary": "批量样本 038，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-038/gen-038-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "wifi",
+        "lighting"
+      ]
+    },
+    {
+      "slug": "gen-039",
+      "name": "批量空间 039",
+      "space_type": "studio",
+      "capacity_min": 8,
+      "capacity_max": 10,
+      "summary": "批量样本 039，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-039/gen-039-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "air_con",
+        "podium"
+      ]
+    },
+    {
+      "slug": "gen-040",
+      "name": "批量空间 040",
+      "space_type": "meeting_room",
+      "capacity_min": 0,
+      "capacity_max": 8,
+      "summary": "批量样本 040，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-040/gen-040-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "cloakroom",
+        "storage"
+      ]
+    },
+    {
+      "slug": "gen-041",
+      "name": "批量空间 041",
+      "space_type": "event_hall",
+      "capacity_min": 2,
+      "capacity_max": 8,
+      "summary": "批量样本 041，用于分页与筛选回归。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/gen-041/gen-041-1.jpg",
+        "width": 1600,
+        "height": 900
+      },
+      "facility_codes": [
+        "flipchart",
+        "breakout_room"
+      ]
+    }
+  ],
+  "page": 1,
+  "page_size": 50,
+  "total": 67,
+  "total_pages": 2,
+  "has_next": true
+}
+
+## AC3 不存在的 slug
+> GET /api/site/spaces/does-not-exist
+< HTTP 404  content-type: application/json
+{
+  "detail": {
+    "code": "SPACE_NOT_FOUND",
+    "message": "空间不存在或未发布",
+    "slug": "does-not-exist"
+  }
+}
+
+## AC3 未发布 slug
+> GET /api/site/spaces/draft-space
+< HTTP 404  content-type: application/json
+{
+  "detail": {
+    "code": "SPACE_NOT_FOUND",
+    "message": "空间不存在或未发布",
+    "slug": "draft-space"
+  }
+}
+
+## 详情
+> GET /api/site/spaces/meeting-blue
+< HTTP 200  content-type: application/json
+{
+  "slug": "meeting-blue",
+  "name": "蓝湾会议室",
+  "space_type": "meeting_room",
+  "space_type_label": "会议室",
+  "capacity_min": 6,
+  "capacity_max": 12,
+  "summary": "12 人会议室，视频会议与投屏齐全。",
+  "detail": "12 人标准会议室，配投影、视频会议终端与无线麦克风；图集四张，按运营排序展示。",
+  "cover": {
+    "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+    "width": 1600,
+    "height": 900
+  },
+  "gallery": [
+    {
+      "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-2.jpg",
+      "width": 1600,
+      "height": 900,
+      "sort_order": 10,
+      "alt": "meeting-blue 图 2"
+    },
+    {
+      "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-4.jpg",
+      "width": 1600,
+      "height": 1200,
+      "sort_order": 20,
+      "alt": "meeting-blue 图 4"
+    },
+    {
+      "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-1.jpg",
+      "width": 1200,
+      "height": 800,
+      "sort_order": 30,
+      "alt": "meeting-blue 图 1"
+    },
+    {
+      "url": "https://cdn.example.test/spaces/meeting-blue/meeting-blue-3.jpg",
+      "width": 1000,
+      "height": 1000,
+      "sort_order": 40,
+      "alt": "meeting-blue 图 3"
+    }
+  ],
+  "facilities": [
+    {
+      "code": "wifi",
+      "name_zh": "无线网络",
+      "name_en": "Wi-Fi",
+      "category": "network",
+      "icon": "wifi"
+    },
+    {
+      "code": "projector",
+      "name_zh": "投影仪",
+      "name_en": "Projector",
+      "category": "av",
+      "icon": "projector"
+    },
+    {
+      "code": "video_conf",
+      "name_zh": "视频会议",
+      "name_en": "Video conferencing",
+      "category": "av",
+      "icon": "video"
+    },
+    {
+      "code": "whiteboard",
+      "name_zh": "白板",
+      "name_en": "Whiteboard",
+      "category": "furniture",
+      "icon": "whiteboard"
+    },
+    {
+      "code": "coffee",
+      "name_zh": "咖啡机",
+      "name_en": "Coffee machine",
+      "category": "service",
+      "icon": "coffee"
+    },
+    {
+      "code": "air_con",
+      "name_zh": "中央空调",
+      "name_en": "Air conditioning",
+      "category": "building",
+      "icon": "aircon"
+    }
+  ],
+  "recommendations": [
+    {
+      "slug": "meeting-amber",
+      "name": "晨光会议室",
+      "space_type": "meeting_room",
+      "capacity_max": 8,
+      "summary": "8 人小会议室，适合项目周会与一对一沟通。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-amber/meeting-amber-1.jpg",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    {
+      "slug": "meeting-coral",
+      "name": "珊瑚会议室",
+      "space_type": "meeting_room",
+      "capacity_max": 20,
+      "summary": "20 人中型会议室，带 LED 大屏。",
+      "cover": {
+        "url": "https://cdn.example.test/spaces/meeting-coral/meeting-coral-1.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ]
+}
+
+## 未知类型
+> GET /api/site/spaces?space_type=ballroom
+< HTTP 422  content-type: application/json
+{
+  "detail": {
+    "code": "INVALID_SPACE_TYPE",
+    "message": "space_type 只接受 meeting_room / event_hall / training_room / private_office / lounge / studio",
+    "input": [
+      "ballroom"
+    ]
+  }
+}
+
+## 探活
+> GET /healthz
+< HTTP 200  content-type: application/json
+{
+  "status": "ok"
+}
